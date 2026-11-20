@@ -23,9 +23,11 @@
   },
   "dependencies": {
     "@battis/lazy-secrets": "catalog:prod",
+    "@groton/authjs-default-signin": "^1.0.0",
+    "@groton/authjs-veracross-provider": "^1.0.0",
     "@groton/report-actions": "workspace:",
     "@groton/veracross-api": "catalog:prod",
-    "bootstrap": "^5.3.8",
+    "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "next": "catalog:prod",
     "next-auth": "^5.0.0-beta.32",

@@ -22,11 +22,11 @@ catalogs:
   prod:
     '@battis/lazy-secrets': ^1.1.2
     '@groton/veracross-api': ^0.0.13
-    next: ^16.4.3
-    openid-client: ^6.8.8
+    next: ^16.4.6
+    openid-client: ^6.9.0
     react: ^19.3.1
     react-dom: 19.2.8
-    temporal-polyfill: ^1.0.6
+    temporal-polyfill: ^1.0.8
   dev:
     '@battis/workspace': ^0.0.12
     '@tsconfig/node-lts': ^24.0.1
