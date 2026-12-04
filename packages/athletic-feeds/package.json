@@ -1,6 +1,6 @@
 {
   "name": "@groton/athletic-feeds",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "ICS and RSS feeds for athletic events from Veracross",
   "homepage": "https://github.com/groton-school/athletics/tree/main/packages/athletic-feeds#readme",
   "repository": {
