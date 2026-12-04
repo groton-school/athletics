@@ -22,6 +22,7 @@ export async function run() {
       ...gcloud.batch.run.DEFAULT_ARGS,
       source: './out',
       'max-instances': 1,
+      'min-instances': 1,
       concurrency: 80,
       'set-env-vars': [
         ['GOOGLE_CLOUD_PROJECT', gcloud.projects.active.getIdentifier()],

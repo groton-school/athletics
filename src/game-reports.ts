@@ -24,6 +24,7 @@ export async function run() {
       ...gcloud.batch.run.DEFAULT_ARGS,
       source: './out',
       'max-instances': 1,
+      'min-instances': 1,
       concurrency: 80,
       'allow-unauthenticated': true,
       'update-secrets': ['AUTH_VERACROSS_ID', 'AUTH_VERACROSS_SECRET']
