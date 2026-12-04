@@ -27,7 +27,7 @@ export async function getReport(
       event.description && !/^[A-Z0-9\-]+:/.test(event.description)
         ? `${event.description}: `
         : ''
-    }${event.team_description.replace(/^([^:]+: )(.*)$/, '$2')} ${
+    }${event.team_description.replace(' (COMPLETE)', '').replace(/^([^:]+: )(.*)$/, '$2')} ${
       event.home_away_id === 1
         ? 'vs.'
         : event.destination_organization === event.athletic_opponent
