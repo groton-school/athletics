@@ -1,6 +1,7 @@
 {
   "name": "@groton/report-actions",
   "version": "0.0.1",
+  "private": true,
   "homepage": "https://github.com/groton-school/athletics/tree/main/packages/report-actions#readme",
   "repository": {
     "type": "git",
@@ -18,6 +19,7 @@
     "build": "run-s build:*",
     "build:clean": "del ./dist",
     "build:compile": "tsc",
+    "release": "commit-and-tag-version --noBumpWhenEmptyChanges",
     "start": "echo 'noop'"
   },
   "dependencies": {
