@@ -1,5 +1,5 @@
 {
   "path": ".",
   "tag-prefix": "report-actions/",
-  "releaseCommitMessageFormat": "chore(report-actions): @groton/report-actions@{{currentTag}}"
+  "releaseCommitMessageFormat": "chore: @groton/report-actions@{{currentTag}}"
 }
