@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@1password/sdk": "^0.5.0",
-    "@battis/commit": "^0.0.11",
+    "@battis/commit": "^0.0.12",
     "@battis/descriptive-types": "^0.3.2",
     "@battis/eslint": "^3.0.9",
     "@battis/monorepo": "^1.1.0",
