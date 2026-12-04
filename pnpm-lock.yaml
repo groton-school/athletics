@@ -259,6 +259,9 @@ importers:
       '@battis/prettier':
         specifier: ^2.0.11
         version: 2.0.11(@ianvs/prettier-plugin-sort-imports@4.7.1(prettier@3.10.1)(supports-color@7.2.0))(@prettier/plugin-xml@3.4.2(prettier@3.10.1))(@qui-cli/colors@3.2.5)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.5)(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@qui-cli/root@3.1.2(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))))(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@types/node@24.19.4)(prettier-plugin-ejs@1.0.4(prettier@3.10.1))(prettier-plugin-jsdoc@1.8.1(prettier@3.10.1)(supports-color@7.2.0))(prettier-plugin-packagejson@3.1.0(prettier@3.10.1))(prettier@3.10.1)(supports-color@7.2.0)(typescript@7.0.2)
+      '@groton/terraform':
+        specifier: ^2.0.2
+        version: 2.0.2(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.5)(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@qui-cli/root@3.1.2(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))))(@types/node@24.19.4)(supports-color@7.2.0)(turbo@2.11.13)(typescript@7.0.2)
       '@qui-cli/env':
         specifier: ^5.3.0
         version: 5.3.0(@1password/sdk@0.5.0)(@qui-cli/colors@3.2.5)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.5)(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@qui-cli/root@3.1.2(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))))(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@qui-cli/root@3.1.2(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5)))(@qui-cli/shell@3.1.5(@qui-cli/colors@3.2.5)(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.5)(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@qui-cli/root@3.1.2(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))))(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5)))
@@ -723,6 +726,12 @@ packages:
     resolution: {integrity: sha512-EKf0R0h3N1k+vDuS4NZD456GiU6HYRBu0OVCtjKoKwDChN9i+fEpUnX0hqNpybejv1rixcaxaviDYjJr+QoHcQ==}
     peerDependencies:
       '@auth/core': ^0.41.3
+
+  '@groton/terraform@2.0.2':
+    resolution: {integrity: sha512-uJR543WR9eeIb8L5bbDJw3E/nN0zZENt5SSN2VDOSTo/U31Vbf5p72SwnJqV+eU233n0Nwxw360ewamY5pvqvg==}
+    hasBin: true
+    peerDependencies:
+      turbo: ^2.11.13
 
   '@groton/veracross-api@0.0.13':
     resolution: {integrity: sha512-zBR3CABDWWTF59bP9af9FdeU9PA1SdLBU2SFlHPLDtANykxqGBQW5DnbaTqDEYmkTpNoo+I2WkQt5EInMZX3MQ==}
@@ -6291,6 +6300,20 @@ snapshots:
       change-case: 5.4.4
     transitivePeerDependencies:
       - typescript
+
+  '@groton/terraform@2.0.2(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.5)(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@qui-cli/root@3.1.2(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))))(@types/node@24.19.4)(supports-color@7.2.0)(turbo@2.11.13)(typescript@7.0.2)':
+    dependencies:
+      '@qui-cli/colors': 3.2.5
+      '@qui-cli/core': 7.1.0(@qui-cli/colors@3.2.5)(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))
+      '@qui-cli/init': 2.0.1(@qui-cli/colors@3.2.5)(@qui-cli/core@7.1.0(@qui-cli/colors@3.2.5)(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5)))(@qui-cli/log@4.0.5(@qui-cli/colors@3.2.5)(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@qui-cli/root@3.1.2(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))))(@qui-cli/plugin@4.2.0(@qui-cli/colors@3.2.5))(@types/node@24.19.4)(supports-color@7.2.0)(typescript@7.0.2)
+      '@qui-cli/plugin': 4.2.0(@qui-cli/colors@3.2.5)
+      turbo: 2.11.13
+    transitivePeerDependencies:
+      - '@qui-cli/log'
+      - '@types/node'
+      - supports-color
+      - typescript
+      - vue-tsc
 
   '@groton/veracross-api@0.0.13(typescript@7.0.2)':
     dependencies:
