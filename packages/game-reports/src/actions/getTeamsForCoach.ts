@@ -20,7 +20,7 @@ export async function getTeamsForCoach(coach_id: string) {
         coach_id: parseInt(coach_id),
         school_year,
         // @ts-expect-error 2322
-        role: '10,11'
+        role: '1,10,11'
       }
     })
   );
