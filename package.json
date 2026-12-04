@@ -26,7 +26,9 @@
     "service:deploy": "./scripts/deploy $SERVICE -v",
     "gcp-build": "turbo build",
     "start": "turbo start --env-mode=loose",
-    "release": "turbo --concurrency 1 release"
+    "release": "run-s release:*",
+    "release:changelogs": "turbo --concurrency 1 release",
+    "release:git": "git push --follow-tags"
   },
   "dependencies": {
     "turbo": "^2.11.13"
