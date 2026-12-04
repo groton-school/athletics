@@ -215,7 +215,7 @@ catalogs:
       specifier: ^0.0.13
       version: 0.0.13
     next:
-      specifier: ^16.4.6
+      specifier: ^16.5.0
       version: 16.5.0
     openid-client:
       specifier: ^6.9.1
@@ -227,7 +227,7 @@ catalogs:
       specifier: 19.2.8
       version: 19.2.8
     temporal-polyfill:
-      specifier: ^1.0.8
+      specifier: ^1.0.9
       version: 1.0.9
 
 importers:
