@@ -1,7 +1,7 @@
 import { getAthleticEvents } from '@/actions/getAthleticEvents';
 import { currentAcademicYear } from '@/lib/currentAcademicYear';
 import { toISODateTime } from '@/lib/toISODateTime';
-import { getReport } from '@groton/report-actions';
+import { getReport } from '@groton/report-actions/getReport';
 import ics from 'ics';
 import { DateTime, Interval } from 'luxon';
 import { NextResponse } from 'next/server';
@@ -26,6 +26,7 @@ export async function GET() {
     const { error, value } = ics.createEvents(
       (
         await Promise.all(
+          // @ts-expect-error 2345 (which isn't true)
           (await getAthleticEvents(currentAcademicYear())).map(getReport)
         )
       ).map((report) => ({

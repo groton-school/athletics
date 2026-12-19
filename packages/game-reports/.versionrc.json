@@ -1,5 +1,5 @@
 {
   "path": ".",
   "tag-prefix": "game-reports/",
-  "releaseCommitMessageFormat": "chore: @groton/game-reports@{{currentTag}}"
+  "releaseCommitMessageFormat": "chore: game-reports@{{currentTag}}"
 }

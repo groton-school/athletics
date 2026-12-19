@@ -1,6 +1,6 @@
 'use server';
 
-import { Veracross } from '@/lib/Veracross';
+import { Veracross } from '@delegated-token/veracross';
 import { cacheLife } from 'next/cache';
 
 export type Teams = Veracross.Data.Athletics.Coaches.TeamCoachCollection;

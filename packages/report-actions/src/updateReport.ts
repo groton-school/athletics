@@ -1,6 +1,6 @@
 'use server';
 
-import * as Veracross from '@groton/veracross-api';
+import { Veracross } from '@delegated-token/veracross';
 import z from 'zod';
 import { zfd } from 'zod-form-data';
 import { Report } from './getReport.js';

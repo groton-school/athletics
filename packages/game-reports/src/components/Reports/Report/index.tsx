@@ -1,7 +1,8 @@
 'use client';
 
 import { getEvent } from '@/actions/getEvent';
-import { getReport, updateReport } from '@groton/report-actions';
+import { getReport } from '@groton/report-actions/getReport';
+import { updateReport } from '@groton/report-actions/updateReport';
 import { useActionState, useState } from 'react';
 import { Button, Form, Image, Spinner } from 'react-bootstrap';
 import { Pencil } from 'react-bootstrap-icons';
@@ -16,9 +17,14 @@ export function Report({ report }: ComponentProps) {
     async (state: unknown, form: FormData) => {
       setEditing(false);
       updateReport(report, state, form).then(() => {
-        getEvent(report.event.id).then((event) =>
-          getReport(event).then(setValue)
-        );
+        getEvent(report.event.id).then((event) => {
+          if (event) {
+            return getReport(event).then(setValue);
+          }
+          throw new Error('Event not defined', {
+            cause: { report }
+          });
+        });
       });
     },
     null

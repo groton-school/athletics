@@ -1,0 +1,25 @@
+{
+  "name": "tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "run-s build:*",
+    "bulld:clean": "del ./dist",
+    "build:compile": "tsc",
+    "start": "node ./dist/index.js",
+    "release": "commit-and-tag-version --noBumpWhenEmptyChanges"
+  },
+  "dependencies": {
+    "@delegated-token/authjs-veracross-impersonation": "^1.0.1",
+    "@delegated-token/veracross": "^1.1.4"
+  },
+  "devDependencies": {
+    "@battis/workspace": "catalog:dev",
+    "@tsconfig/node-lts": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "del-cli": "catalog:dev",
+    "npm-run-all": "catalog:dev",
+    "typescript": "catalog:dev"
+  }
+}

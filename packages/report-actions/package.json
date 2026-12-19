@@ -13,8 +13,13 @@
     "email": "sbattis@groton.org"
   },
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "exports": {
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "run-s build:*",
     "build:clean": "del ./dist",
@@ -27,6 +32,7 @@
     "zod-form-data": "^3.0.4"
   },
   "devDependencies": {
+    "@battis/typescript-tricks": "^0.8.12",
     "@battis/workspace": "catalog:dev",
     "@tsconfig/node-lts": "catalog:dev",
     "@types/node": "catalog:dev",
@@ -35,6 +41,6 @@
     "typescript": "catalog:dev"
   },
   "peerDependencies": {
-    "@groton/veracross-api": "catalog:prod"
+    "@delegated-token/veracross": "catalog:prod"
   }
 }

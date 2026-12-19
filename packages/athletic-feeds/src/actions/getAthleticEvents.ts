@@ -1,6 +1,6 @@
 'use server';
 
-import { Veracross } from '@/lib/Veracross';
+import { Veracross } from '@delegated-token/veracross';
 import { DateTime } from 'luxon';
 
 type Options = {
@@ -21,6 +21,7 @@ export async function getAthleticEvents({ start, end }: Options) {
     events.map(async (event) => ({
       ...event,
       opponents:
+        // @ts-expect-error 2367 (which isn't true)
         event.event_type_id === 21 || event.event_type_id === 22
           ? await Veracross.Data.Events.AthleticsOpponents.list({
               query: { event_id: event.id }

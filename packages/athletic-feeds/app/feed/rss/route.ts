@@ -1,7 +1,7 @@
 import { getAthleticEvents } from '@/actions/getAthleticEvents';
 import { currentAcademicYear } from '@/lib/currentAcademicYear';
 import { toISODateTime } from '@/lib/toISODateTime';
-import { getReport } from '@groton/report-actions';
+import { getReport } from '@groton/report-actions/getReport';
 import { DateTime, Interval } from 'luxon';
 import { NextResponse } from 'next/server';
 import RSS from 'rss';
@@ -35,6 +35,7 @@ export async function GET() {
       await Promise.all(
         (await getAthleticEvents(currentAcademicYear()))
           .filter((event) => event.game_score_us !== null)
+          // @ts-expect-error 2345 (which isn't true)
           .map(getReport)
       )
     ).forEach(async (report) =>

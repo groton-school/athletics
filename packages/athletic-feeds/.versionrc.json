@@ -1,5 +1,5 @@
 {
   "path": ".",
   "tag-prefix": "athletic-feeds/",
-  "releaseCommitMessageFormat": "chore: @groton/athletic-feeds@{{currentTag}}"
+  "releaseCommitMessageFormat": "chore: athletic-feeds@{{currentTag}}"
 }

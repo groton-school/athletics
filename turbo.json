@@ -3,10 +3,17 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist"]
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**",
+        "dist",
+        "build"
+      ]
     },
     "start": {
-      "dependsOn": ["^start"]
+      "cache": false,
+      "persistent": true
     },
     "release": {
       "dependsOn": ["^release"],

@@ -1,12 +1,14 @@
 import { SignIn } from '@/components/Auth/SignIn';
-import { User } from '@/components/Auth/User';
-import { Bootstrap } from '@/components/Bootstrap';
 import { auth } from '@/lib/auth';
+import { prerender } from '@/lib/prerender';
+import { Bootstrap } from '@groton/nextjs-bootstrap';
+import {
+  FullScreenBackground,
+  PortalPage
+} from '@groton/nextjs-veracross-portal';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Container } from 'react-bootstrap';
-
-import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Game Reports',
@@ -18,31 +20,26 @@ type Properties = LayoutProps<'/'>;
 export default async function RootLayout(props: Properties) {
   return (
     <html lang="en">
-      <body>
-        <Container className="mt-3 mb-3 position-relative">
-          <Suspense>
-            <Avatar />
-          </Suspense>
-          <Suspense>
-            <AuthenticatedContent {...props} />
-          </Suspense>
-        </Container>
+      <head>
+        <link
+          rel="stylesheet"
+          media="screen"
+          href={process.env.SCREEN_STYLES}
+        />
+        <link rel="stylesheet" media="all" href={process.env.ALL_STYLES} />
+      </head>
+      <body {...FullScreenBackground}>
+        <PortalPage {...JSON.parse(process.env.FACSTAFF || prerender)}>
+          <Container className="mt-3 mb-3 position-relative">
+            <Suspense>
+              <AuthenticatedContent {...props} />
+            </Suspense>
+          </Container>
+        </PortalPage>
         <Bootstrap />
       </body>
     </html>
   );
-}
-
-async function Avatar() {
-  const session = await auth();
-  if (session?.user) {
-    return (
-      <h6 className="position-absolute top-0 end-0 mt-1 me-3">
-        <User />
-      </h6>
-    );
-  }
-  return <></>;
 }
 
 async function AuthenticatedContent({ children }: Properties) {

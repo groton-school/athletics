@@ -1,6 +1,6 @@
 'use server';
 
-import * as Veracross from '@groton/veracross-api';
+import { Veracross } from '@delegated-token/veracross';
 
 export interface Report {
   readonly event: Veracross.Data.Events.Athletics.Athletics;
@@ -16,7 +16,7 @@ export async function getReport(
   let opponents:
     | Veracross.Data.Events.AthleticsOpponents.AthleticsOpponentCollection
     | undefined = undefined;
-  if (event.event_type_id === 21 || event.event_type_id === 22) {
+  if (event.event_type_id === 21 || event.event_type_id == 22) {
     opponents = await Veracross.Data.Events.AthleticsOpponents.list({
       query: { event_id: event.id }
     });
@@ -28,7 +28,7 @@ export async function getReport(
         ? `${event.description}: `
         : ''
     }${event.team_description.replace(' (COMPLETE)', '').replace(/^([^:]+: )(.*)$/, '$2')} ${
-      event.home_away_id === 1
+      event.home_away_id == 1
         ? 'vs.'
         : event.destination_organization === event.athletic_opponent
           ? '@'

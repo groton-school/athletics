@@ -1,4 +1,4 @@
-import type { Report } from '@groton/report-actions';
+import type { Report } from '@groton/report-actions/getReport';
 
 export type ComponentProps = {
   report: Report;

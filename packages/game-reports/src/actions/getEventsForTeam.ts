@@ -1,6 +1,6 @@
 'use server';
 
-import { Veracross } from '@/lib/Veracross';
+import { Veracross } from '@delegated-token/veracross';
 
 export async function getEventsForTeam(internal_team_id: string) {
   const [team, events] = await Promise.all([
