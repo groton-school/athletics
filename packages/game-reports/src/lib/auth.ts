@@ -9,6 +9,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [Veracross],
   // using database solely so sessions can be expired remotely
   adapter: FirestoreAdapter({
-    db: new Firestore({ databaseId: process.env.DATABASE_ID })
+    db: new Firestore({
+      databaseId: process.env.DATABASE_ID,
+      password: process.env.AUTH_ENCRYPT_PASSWORD,
+      salt: process.env.AUTH_ENCRYPT_SALT
+    })
   })
 });
